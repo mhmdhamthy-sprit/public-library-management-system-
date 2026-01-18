@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent - Ameer Merza Public Library</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="rent.css">
+</head>
+
+<body>
+    <header>
+        <h1>📚 Ameer Merza Public Library</h1>
+        <p class="header-subtitle">Nintavur, Ampara District</p>
+        <p class="header-tagline">Famous Library</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="rent.html" class="active">Rent</a></li>
+            <li><a href="return.html">Return</a></li>
+            <li><a href="hours.html">Hours</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="rent-container">
+            <h2 class="page-title">Rent a Book</h2>
+
+            <div class="rent-form-section">
+                <form class="rent-form">
+                    <div class="form-group">
+                        <label for="member-id">Member ID</label>
+                        <input type="text" id="member-id" placeholder="Enter member ID (e.g., M001)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member-name">Member Name</label>
+                        <input type="text" id="member-name" placeholder="Auto-filled after Member ID" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-isbn">Book ISBN</label>
+                        <input type="text" id="book-isbn" placeholder="Enter book ISBN" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-title">Book Title</label>
+                        <input type="text" id="book-title" placeholder="Auto-filled after ISBN" readonly>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rent-date">Rent Date</label>
+                            <input type="date" id="rent-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="due-date">Due Date</label>
+                            <input type="date" id="due-date" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">📤 Rent Book</button>
+                </form>
+            </div>
+
+            <div class="current-rentals-section">
+                <h3>Current Rentals</h3>
+                <div class="rentals-grid">
+                    <div class="rental-card">
+                        <div class="rental-header">
+                            <span class="rental-id">Rental #R001</span>
+                            <span class="status-badge active">Active</span>
+                        </div>
+                        <div class="rental-info">
+                            <p><strong>Member:</strong> Ahmed Hassan (M001)</p>
+                            <p><strong>Book:</strong> The Great Gatsby</p>
+                            <p><strong>ISBN:</strong> 978-0-7432-7356-5</p>
+                            <p><strong>Rented:</strong> 2026-01-15</p>
+                            <p><strong>Due:</strong> 2026-01-29</p>
+                        </div>
+                        <div class="rental-footer">
+                            <span class="days-left">14 days left</span>
+                        </div>
+                    </div>
+
+                    <div class="rental-card">
+                        <div class="rental-header">
+                            <span class="rental-id">Rental #R002</span>
+                            <span class="status-badge active">Active</span>
+                        </div>
+                        <div class="rental-info">
+                            <p><strong>Member:</strong> Fatima Mohamed (M002)</p>
+                            <p><strong>Book:</strong> To Kill a Mockingbird</p>
+                            <p><strong>ISBN:</strong> 978-0-06-112008-4</p>
+                            <p><strong>Rented:</strong> 2026-01-14</p>
+                            <p><strong>Due:</strong> 2026-01-28</p>
+                        </div>
+                        <div class="rental-footer">
+                            <span class="days-left">11 days left</span>
+                        </div>
+                    </div>
+
+                    <div class="rental-card overdue">
+                        <div class="rental-header">
+                            <span class="rental-id">Rental #R003</span>
+                            <span class="status-badge overdue">Overdue</span>
+                        </div>
+                        <div class="rental-info">
+                            <p><strong>Member:</strong> Ibrahim Ali (M003)</p>
+                            <p><strong>Book:</strong> The Diary of a Young Girl</p>
+                            <p><strong>ISBN:</strong> 978-0-553-57712-9</p>
+                            <p><strong>Rented:</strong> 2026-01-03</p>
+                            <p><strong>Due:</strong> 2026-01-17</p>
+                        </div>
+                        <div class="rental-footer">
+                            <span class="days-overdue">⚠️ Overdue by 0 days</span>
+                        </div>
+                    </div>
+
+                    <div class="rental-card">
+                        <div class="rental-header">
+                            <span class="rental-id">Rental #R004</span>
+                            <span class="status-badge active">Active</span>
+                        </div>
+                        <div class="rental-info">
+                            <p><strong>Member:</strong> Yusuf Rizwan (M005)</p>
+                            <p><strong>Book:</strong> 1984</p>
+                            <p><strong>ISBN:</strong> 978-0-452-28423-4</p>
+                            <p><strong>Rented:</strong> 2026-01-16</p>
+                            <p><strong>Due:</strong> 2026-01-30</p>
+                        </div>
+                        <div class="rental-footer">
+                            <span class="days-left">13 days left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>📍 Address:</strong> Main Street, Nintavur, Ampara District</p>
+                <p><strong>📞 Phone:</strong> +94 762526973</p>
+                <p><strong>📧 Email:</strong> info@ameermerzalibrary.lk</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ameer Merza Public Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

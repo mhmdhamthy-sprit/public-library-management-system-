@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return - Ameer Merza Public Library</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="return.css">
+</head>
+
+<body>
+    <header>
+        <h1>📚 Ameer Merza Public Library</h1>
+        <p class="header-subtitle">Nintavur, Ampara District</p>
+        <p class="header-tagline">Famous Library</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="rent.html">Rent</a></li>
+            <li><a href="return.html" class="active">Return</a></li>
+            <li><a href="hours.html">Hours</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="return-container">
+            <h2 class="page-title">Return A Book</h2>
+
+            <div class="return-form-section">
+                <form class="return-form">
+                    <div class="form-group">
+                        <label for="rental-id">Rental ID</label>
+                        <input type="text" id="rental-id" placeholder="Enter rental ID (e.g., R001)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="member-name">Member Name</label>
+                        <input type="text" id="member-name" placeholder="Auto-filled" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book-title">Book Title</label>
+                        <input type="text" id="book-title" placeholder="Auto-filled" readonly>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rent-date">Rent Date</label>
+                            <input type="date" id="rent-date" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-date">Return Date</label>
+                            <input type="date" id="return-date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="condition">Book Condition</label>
+                        <select id="condition">
+                            <option>Good</option>
+                            <option>Fair</option>
+                            <option>Damaged</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">📥 Return Book</button>
+                </form>
+            </div>
+
+            <!-- Fine Calculator Section -->
+            <div class="fine-calculator-section">
+                <h3>💰 Fine Calculator (Overdue Books)</h3>
+                <div class="calculator-container">
+                    <div class="calculator-info">
+                        <p class="info-text">📋 <strong>Fine Rate:</strong> Rs. 10 per day for overdue books</p>
+                        <p class="info-text">⚠️ <strong>Grace Period:</strong> No grace period - fines start from day 1
+                            of overdue</p>
+                    </div>
+
+                    <div class="calculator-form">
+                        <div class="calc-input-group">
+                            <label for="overdue-days">Enter Number of Overdue Days:</label>
+                            <input type="number" id="overdue-days" min="0" placeholder="Enter days (e.g., 5)"
+                                class="overdue-input">
+                        </div>
+
+                        <!-- Fine calculation examples with CSS hover effects -->
+                        <div class="fine-examples">
+                            <h4>Quick Fine Reference:</h4>
+                            <div class="fine-cards">
+                                <div class="fine-card">
+                                    <div class="days-count">1 Day</div>
+                                    <div class="fine-amount">Rs. 10</div>
+                                </div>
+                                <div class="fine-card">
+                                    <div class="days-count">3 Days</div>
+                                    <div class="fine-amount">Rs. 30</div>
+                                </div>
+                                <div class="fine-card">
+                                    <div class="days-count">7 Days</div>
+                                    <div class="fine-amount">Rs. 70</div>
+                                </div>
+                                <div class="fine-card">
+                                    <div class="days-count">14 Days</div>
+                                    <div class="fine-amount">Rs. 140</div>
+                                </div>
+                                <div class="fine-card">
+                                    <div class="days-count">30 Days</div>
+                                    <div class="fine-amount">Rs. 300</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Manual calculation display -->
+                        <div class="calculation-display">
+                            <h4>Calculate Your Fine:</h4>
+                            <div class="calc-formula">
+                                <div class="formula-part">
+                                    <span class="label">Overdue Days:</span>
+                                    <span class="value" id="display-days">0</span>
+                                </div>
+                                <div class="formula-operator">×</div>
+                                <div class="formula-part">
+                                    <span class="label">Rate per Day:</span>
+                                    <span class="value">Rs. 10</span>
+                                </div>
+                                <div class="formula-operator">=</div>
+                                <div class="formula-result">
+                                    <span class="label">Total Fine:</span>
+                                    <span class="total-amount" id="display-fine">Rs. 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pending-returns-section">
+                <h3>Pending Returns</h3>
+                <div class="returns-list">
+                    <div class="return-item">
+                        <div class="return-header">
+                            <span class="rental-id">Rental #R001</span>
+                            <span class="status on-time">On Time</span>
+                        </div>
+                        <div class="return-details">
+                            <p><strong>Member:</strong> Ahmed Hassan (M001)</p>
+                            <p><strong>Book:</strong> The Great Gatsby</p>
+                            <p><strong>Due Date:</strong> 2026-01-29</p>
+                            <p><strong>Days Remaining:</strong> 12 days</p>
+                        </div>
+                    </div>
+
+                    <div class="return-item overdue-item">
+                        <div class="return-header">
+                            <span class="rental-id">Rental #R003</span>
+                            <span class="status overdue">Overdue</span>
+                        </div>
+                        <div class="return-details">
+                            <p><strong>Member:</strong> Ibrahim Ali (M003)</p>
+                            <p><strong>Book:</strong> The Diary of a Young Girl</p>
+                            <p><strong>Due Date:</strong> 2026-01-12</p>
+                            <p><strong>Overdue Days:</strong> 5 days</p>
+                            <p class="fine-highlight"><strong>💰 Fine Amount:</strong> Rs. 50 (Rs. 10/day × 5 days)</p>
+                        </div>
+                    </div>
+
+                    <div class="return-item">
+                        <div class="return-header">
+                            <span class="rental-id">Rental #R002</span>
+                            <span class="status on-time">On Time</span>
+                        </div>
+                        <div class="return-details">
+                            <p><strong>Member:</strong> Fatima Mohamed (M002)</p>
+                            <p><strong>Book:</strong> To Kill a Mockingbird</p>
+                            <p><strong>Due Date:</strong> 2026-01-28</p>
+                            <p><strong>Days Remaining:</strong> 11 days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>📍 Address:</strong> Main Street, Nintavur, Ampara District</p>
+                <p><strong>📞 Phone:</strong> +94 762526973</p>
+                <p><strong>📧 Email:</strong> info@ameermerzalibrary.lk</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ameer Merza Public Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple fine calculator - calculates fine when user enters overdue days
+        const overdueInput = document.getElementById('overdue-days');
+        const displayDays = document.getElementById('display-days');
+        const displayFine = document.getElementById('display-fine');
+
+        if (overdueInput) {
+            overdueInput.addEventListener('input', function () {
+                const days = parseInt(this.value) || 0;
+                const finePerDay = 10;
+                const totalFine = days * finePerDay;
+
+                displayDays.textContent = days;
+                displayFine.textContent = 'Rs. ' + totalFine;
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Ameer Merza Public Library</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="library-icon">📚</div>
+            <h1>Ameer Merza Public Library</h1>
+            <p class="library-location">Nintavur, Ampara District</p>
+            <p class="library-tagline">Famous Library</p>
+        </div>
+
+        <div class="login-box">
+            <h2>🔐 Library Management System</h2>
+            <p class="login-subtitle">Please login to continue</p>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <span class="label-icon">👤</span>
+                        Username
+                    </label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <span class="label-icon">🔒</span>
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <button type="submit" class="login-btn">
+                    <span>Login</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+
+
+            <script>
+                // Login form validation and authentication
+                const loginForm = document.getElementById('loginForm');
+                const errorMessage = document.getElementById('errorMessage');
+                const usernameInput = document.getElementById('username');
+                const passwordInput = document.getElementById('password');
+
+                // Valid username and password combinations
+                const validUsers = {
+                    'admin': 'admin123',
+                    
+                };
+
+                // Handle form submission
+                loginForm.addEventListener('submit', function (e) {
+                    e.preventDefault(); // Prevent form from submitting normally
+
+                    // Get input values
+                    const username = usernameInput.value.trim();
+                    const password = passwordInput.value;
+
+                    // Clear previous error message
+                    errorMessage.textContent = '';
+                    errorMessage.style.display = 'none';
+
+                    // Validate credentials
+                    if (validUsers[username] && validUsers[username] === password) {
+                        // Login successful
+                        errorMessage.textContent = '✓ Login successful! Redirecting to dashboard...';
+                        errorMessage.style.display = 'block';
+                        errorMessage.style.backgroundColor = '#c8e6c9';
+                        errorMessage.style.color = '#2e7d32';
+                        errorMessage.style.borderColor = '#4caf50';
+
+                        // Store login status in sessionStorage
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        sessionStorage.setItem('username', username);
+
+                        // Redirect to dashboard after 1 second
+                        setTimeout(function () {
+                            window.location.href = 'index.html';
+                        }, 1000);
+
+                    } else {
+                        // Login failed
+                        errorMessage.textContent = '✗ Invalid username or password. Please try again.';
+                        errorMessage.style.display = 'block';
+                        errorMessage.style.backgroundColor = '#ffcdd2';
+                        errorMessage.style.color = '#c62828';
+                        errorMessage.style.borderColor = '#f44336';
+
+                        // Shake animation for error
+                        loginForm.classList.add('shake');
+                        setTimeout(function () {
+                            loginForm.classList.remove('shake');
+                        }, 500);
+
+                        // Clear password field
+                        passwordInput.value = '';
+                        passwordInput.focus();
+                    }
+                });
+
+                // Add input focus effects
+                const inputs = document.querySelectorAll('.login-form input');
+                inputs.forEach(input => {
+                    input.addEventListener('focus', function () {
+                        this.parentElement.classList.add('focused');
+                    });
+
+                    input.addEventListener('blur', function () {
+                        this.parentElement.classList.remove('focused');
+                    });
+                });
+
+                // Check if already logged in
+                if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                    // Already logged in, redirect to dashboard
+                    window.location.href = 'index.html';
+                }
+            </script>
+</body>
+
+</html>

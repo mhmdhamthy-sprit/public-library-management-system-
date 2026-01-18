@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Calculator - Ameer Merza Public Library</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="fine_calculator.css">
+</head>
+
+<body>
+    <header>
+        <h1>📚 Ameer Merza Public Library</h1>
+        <p class="header-subtitle">Nintavur, Ampara District</p>
+        <p class="header-tagline">Famous Library</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="rent.html">Rent</a></li>
+            <li><a href="return.html">Return</a></li>
+            <li><a href="hours.html">Hours</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="calculator-page-container">
+            <h2 class="page-title">💰 Overdue Fine Calculator</h2>
+
+            <!-- Fine Rules Section -->
+            <div class="fine-rules-section">
+                <h3>📋 Fine Calculation Rules</h3>
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">💵</div>
+                        <h4>Fine Rate</h4>
+                        <p>Rs. 10 per day</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⏰</div>
+                        <h4>Grace Period</h4>
+                        <p>No grace period</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">📅</div>
+                        <h4>Calculation Start</h4>
+                        <p>Fines start from day 1 of overdue</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">💳</div>
+                        <h4>Payment</h4>
+                        <p>Pay at return counter</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Calculator Section -->
+            <div class="main-calculator-section">
+                <h3>🧮 Calculate Your Fine</h3>
+                <div class="calculator-box">
+                    <div class="calculator-input">
+                        <label for="days-overdue">Number of Overdue Days:</label>
+                        <input type="number" id="days-overdue" min="0" placeholder="Enter days (e.g., 5)">
+                    </div>
+
+                    <div class="calculation-result">
+                        <div class="calculation-steps">
+                            <div class="step">
+                                <span class="step-label">Overdue Days:</span>
+                                <span class="step-value" id="result-days">0</span>
+                            </div>
+                            <div class="operator">×</div>
+                            <div class="step">
+                                <span class="step-label">Fine Rate:</span>
+                                <span class="step-value">Rs. 10</span>
+                            </div>
+                            <div class="operator">=</div>
+                            <div class="total-fine">
+                                <span class="total-label">Total Fine:</span>
+                                <span class="total-value" id="result-fine">Rs. 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reference Table -->
+            <div class="reference-table-section">
+                <h3>📊 Quick Reference Table</h3>
+                <div class="table-container">
+                    <table class="fine-table">
+                        <thead>
+                            <tr>
+                                <th>Overdue Days</th>
+                                <th>Fine Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1 day</td>
+                                <td>Rs. 10</td>
+                            </tr>
+                            <tr>
+                                <td>2 days</td>
+                                <td>Rs. 20</td>
+                            </tr>
+                            <tr>
+                                <td>3 days</td>
+                                <td>Rs. 30</td>
+                            </tr>
+                            <tr>
+                                <td>5 days</td>
+                                <td>Rs. 50</td>
+                            </tr>
+                            <tr>
+                                <td>7 days</td>
+                                <td>Rs. 70</td>
+                            </tr>
+                            <tr>
+                                <td>10 days</td>
+                                <td>Rs. 100</td>
+                            </tr>
+                            <tr>
+                                <td>14 days</td>
+                                <td>Rs. 140</td>
+                            </tr>
+                            <tr>
+                                <td>21 days</td>
+                                <td>Rs. 210</td>
+                            </tr>
+                            <tr>
+                                <td>30 days</td>
+                                <td>Rs. 300</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Example Calculations -->
+            <div class="examples-section">
+                <h3>💡 Example Calculations</h3>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <div class="example-header">Example 1</div>
+                        <div class="example-content">
+                            <p><strong>Book:</strong> "The Great Gatsby"</p>
+                            <p><strong>Due Date:</strong> 2026-01-10</p>
+                            <p><strong>Return Date:</strong> 2026-01-15</p>
+                            <p><strong>Overdue Days:</strong> 5 days</p>
+                            <p class="example-fine">Fine: 5 × Rs. 10 = Rs. 50</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header">Example 2</div>
+                        <div class="example-content">
+                            <p><strong>Book:</strong> "1984"</p>
+                            <p><strong>Due Date:</strong> 2026-01-01</p>
+                            <p><strong>Return Date:</strong> 2026-01-08</p>
+                            <p><strong>Overdue Days:</strong> 7 days</p>
+                            <p class="example-fine">Fine: 7 × Rs. 10 = Rs. 70</p>
+                        </div>
+                    </div>
+
+                    <div class="example-card">
+                        <div class="example-header">Example 3</div>
+                        <div class="example-content">
+                            <p><strong>Book:</strong> "To Kill a Mockingbird"</p>
+                            <p><strong>Due Date:</strong> 2026-01-05</p>
+                            <p><strong>Return Date:</strong> 2026-01-19</p>
+                            <p><strong>Overdue Days:</strong> 14 days</p>
+                            <p class="example-fine">Fine: 14 × Rs. 10 = Rs. 140</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>📍 Address:</strong> Main Street, Nintavur, Ampara District</p>
+                <p><strong>📞 Phone:</strong> +94 762526973</p>
+                <p><strong>📧 Email:</strong> info@ameermerzalibrary.lk</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ameer Merza Public Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fine calculator functionality
+        const daysInput = document.getElementById('days-overdue');
+        const resultDays = document.getElementById('result-days');
+        const resultFine = document.getElementById('result-fine');
+
+        if (daysInput) {
+            daysInput.addEventListener('input', function () {
+                const days = parseInt(this.value) || 0;
+                const finePerDay = 10;
+                const totalFine = days * finePerDay;
+
+                resultDays.textContent = days;
+                resultFine.textContent = 'Rs. ' + totalFine;
+            });
+        }
+    </script>
+</body>
+
+</html>

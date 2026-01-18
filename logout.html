@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - Ameer Merza Public Library</title>
+    <link rel="stylesheet" href="logout.css">
+</head>
+
+<body>
+    <div class="logout-container">
+        <div class="logout-box">
+            <div class="logout-icon">🚪</div>
+            <h1>Logout Confirmation</h1>
+            <p class="logout-message">Are you sure you want to logout from the Library Management System?</p>
+
+            <div class="user-info">
+                <p>Logged in as: <strong id="currentUser"></strong></p>
+            </div>
+
+            <div class="logout-buttons">
+                <button onclick="confirmLogout()" class="confirm-btn">
+                    <span>✓</span>
+                    <span>Yes, Logout</span>
+                </button>
+                <button onclick="cancelLogout()" class="cancel-btn">
+                    <span>✗</span>
+                    <span>Cancel</span>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="logout-footer">
+            <p>&copy; 2026 Ameer Merza Public Library</p>
+        </div>
+    </div>
+
+    <script>
+        // Display current username
+        const username = sessionStorage.getItem('username');
+        const currentUserElement = document.getElementById('currentUser');
+
+        if (currentUserElement && username) {
+            currentUserElement.textContent = username;
+        } else {
+            currentUserElement.textContent = 'Guest';
+        }
+
+        // Confirm logout function
+        function confirmLogout() {
+            // Clear session storage
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+
+            // Show success message
+            const logoutBox = document.querySelector('.logout-box');
+            logoutBox.innerHTML = `
+                <div class="logout-icon success-icon">✓</div>
+                <h1 style="color: #4caf50;">Logout Successful!</h1>
+                <p class="logout-message">You have been successfully logged out.</p>
+                <p class="redirect-message">Redirecting to login page...</p>
+            `;
+
+            // Redirect to login page after 2 seconds
+            setTimeout(function () {
+                window.location.href = 'login.html';
+            }, 2000);
+        }
+
+        // Cancel logout and go back to dashboard
+        function cancelLogout() {
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is logged in
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        if (isLoggedIn !== 'true') {
+            // Not logged in, redirect to login page directly
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+
+</html>

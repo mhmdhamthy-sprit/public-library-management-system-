@@ -1,0 +1,334 @@
+/* Fine Calculator Page Styles */
+.calculator-page-container {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+    color: #e65100;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Fine Rules Section */
+.fine-rules-section {
+    margin-bottom: 2rem;
+}
+
+.fine-rules-section h3 {
+    color: #1e3c72;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.rule-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.rule-card:hover {
+    transform: translateY(-5px);
+}
+
+.rule-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.rule-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.rule-card p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Main Calculator Section */
+.main-calculator-section {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid #ffd54f;
+}
+
+.main-calculator-section h3 {
+    color: #e65100;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.calculator-box {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calculator-input {
+    margin-bottom: 2rem;
+}
+
+.calculator-input label {
+    display: block;
+    color: #1e3c72;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.calculator-input input {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    display: block;
+    padding: 1.5rem;
+    border: 4px solid #667eea;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.calculator-input input:focus {
+    outline: none;
+    border-color: #e65100;
+    box-shadow: 0 0 20px rgba(230, 81, 0, 0.3);
+    transform: scale(1.05);
+}
+
+/* Calculation Result */
+.calculation-result {
+    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 3px solid #4caf50;
+}
+
+.calculation-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.step {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 150px;
+}
+
+.step-label {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.step-value {
+    display: block;
+    color: #1e3c72;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.operator {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.total-fine {
+    background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+}
+
+.total-label {
+    display: block;
+    color: #e65100;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.total-value {
+    display: block;
+    color: #bf360c;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Reference Table Section */
+.reference-table-section {
+    margin: 2rem 0;
+}
+
+.reference-table-section h3 {
+    color: #1e3c72;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.fine-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.fine-table thead {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+}
+
+.fine-table th {
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+.fine-table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s ease;
+}
+
+.fine-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.fine-table td {
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+}
+
+.fine-table td:last-child {
+    font-weight: bold;
+    color: #e65100;
+}
+
+/* Examples Section */
+.examples-section {
+    margin: 2rem 0;
+}
+
+.examples-section h3 {
+    color: #1e3c72;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.example-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.example-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.example-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.example-content {
+    padding: 1.5rem;
+}
+
+.example-content p {
+    margin: 0.5rem 0;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.example-fine {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #ff6f00;
+    margin-top: 1rem;
+    font-weight: bold;
+    color: #e65100;
+    font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calculator-page-container {
+        padding: 1rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculation-steps {
+        flex-direction: column;
+    }
+
+    .operator {
+        transform: rotate(90deg);
+    }
+
+    .examples-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-input input {
+        font-size: 1.2rem;
+    }
+}

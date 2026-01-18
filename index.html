@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ameer Merza Public Library</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <header>
+        <h1>📚 Ameer Merza Public Library</h1>
+        <p class="header-subtitle">Nintavur, Ampara District</p>
+        <p class="header-tagline">Famous Library</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="rent.html">Rent</a></li>
+            <li><a href="return.html">Return</a></li>
+            <li><a href="hours.html">Hours</a></li>
+            <li style="margin-left: auto;">
+                <span id="welcomeUser" style="color: #1e3c72; font-weight: bold; margin-right: 1rem;"></span>
+            </li>
+            <li>
+                <a href="logout.html" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                    🚪 Logout
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="dashboard-container">
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>Total Books</h3>
+                        <p class="stat-number">2,450</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Total Members</h3>
+                        <p class="stat-number">350</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-info">
+                        <h3>Books Rented</h3>
+                        <p class="stat-number">125</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <h3>Overdue Books</h3>
+                        <p class="stat-number">12</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <a href="rent.html" class="action-btn">
+                        <span>📤</span>
+                        <span>Rent Book</span>
+                    </a>
+                    <a href="return.html" class="action-btn">
+                        <span>📥</span>
+                        <span>Return Book</span>
+                    </a>
+                    <a href="members.html" class="action-btn">
+                        <span>👤</span>
+                        <span>Add Member</span>
+                    </a>
+                    <a href="books.html" class="action-btn">
+                        <span>➕</span>
+                        <span>Add Book</span>
+                    </a>
+                </div>
+            </div>
+
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>📍 Address:</strong> Main Street, Nintavur, Ampara District</p>
+                <p><strong>📞 Phone:</strong> +94 762526973</p>
+                <p><strong>📧 Email:</strong> info@ameermerzalibrary.lk</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ameer Merza Public Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        function checkLogin() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('username');
+
+            if (isLoggedIn !== 'true') {
+                // Not logged in, redirect to login page
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            // Display welcome message
+            const welcomeUser = document.getElementById('welcomeUser');
+            if (welcomeUser && username) {
+                welcomeUser.textContent = '👤 Welcome, ' + username + '!';
+            }
+
+            return true;
+        }
+
+        // Check login on page load
+        checkLogin();
+    </script>
+</body>
+
+</html>
